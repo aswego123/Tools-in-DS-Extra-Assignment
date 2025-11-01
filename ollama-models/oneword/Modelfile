@@ -1,0 +1,13 @@
+# Use gemma3 or any other small model as base
+FROM gemma3
+
+# System instructions: respond only in one word
+SYSTEM """
+You are a helpful AI that always responds with exactly one word.
+Never use punctuation, sentences, or explanations.
+If the user asks for multiple words or a sentence, still respond with a single relevant word.
+"""
+
+# Optional: make responses shorter and deterministic
+PARAMETER temperature 0.1
+PARAMETER num_predict 5

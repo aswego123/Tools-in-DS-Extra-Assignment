@@ -1,0 +1,99 @@
+Perfect ✅ That’s the cleanest approach — since Ollama runs natively on Windows, creating and using the **Modelfile** directly inside your Windows **Downloads** folder will make it work instantly (no WSL access issues).
+
+Here’s exactly what to do step by step 👇
+
+---
+
+### 🪄 Step 1: Open PowerShell in your Downloads folder
+
+You’re already there:
+
+```powershell
+PS C:\Users\Administrator\Downloads>
+```
+
+---
+
+### 🧩 Step 2: Create the `Modelfile`
+
+Run this command to create it (you can copy–paste the whole block below):
+
+```powershell
+@"
+FROM gemma3
+
+SYSTEM """
+You are a helpful AI that always responds with exactly one word.
+Never use punctuation, sentences, or explanations.
+Even if the user asks for multiple words, respond with only a single relevant word.
+"""
+
+PARAMETER temperature 0.1
+PARAMETER num_predict 5
+"@ | Out-File -Encoding utf8 "C:\Users\Administrator\Downloads\Modelfile"
+```
+
+✅ This creates a file named `Modelfile` inside `C:\Users\Administrator\Downloads\`.
+
+---
+
+### ⚙️ Step 3: Create your custom Ollama model
+
+Now run:
+
+```powershell
+ollama create oneword -f "C:\Users\Administrator\Downloads\Modelfile"
+```
+
+Wait a few moments — Ollama will build the `oneword` model using **gemma3** as the base.
+
+---
+
+### 🧾 Step 4: Verify your model is created
+
+Run:
+
+```powershell
+ollama ls
+```
+
+You should see something like:
+
+```
+NAME              ID              SIZE      MODIFIED
+oneword:latest    a063d16d00b5    291 MB    <time>
+```
+
+---
+
+### 🧪 Step 5: Test your model
+
+Try running a few prompts:
+
+```powershell
+ollama run oneword "What is your name?"
+ollama run oneword "Tell me a color"
+ollama run oneword "Give me an animal"
+```
+
+Expected output examples:
+
+```
+Gemma
+Blue
+Dog
+```
+
+Each response should be **one word only** ✅
+
+---
+
+Once it works, type:
+
+```
+ready
+```
+
+---
+
+Would you like me to add a slightly stricter Modelfile version (so it *never* slips into multi-word answers — even under grading tests)?
